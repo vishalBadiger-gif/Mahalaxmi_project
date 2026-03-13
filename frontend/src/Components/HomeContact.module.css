@@ -1,0 +1,152 @@
+.homeContactWrapper {
+    padding: 60px 0;
+    background-color: #f9f9f9;
+}
+
+.sectionHeading {
+    font-weight: 800;
+    color: #1a3c34;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.underline {
+    width: 50px;
+    height: 4px;
+    background: #ffb400;
+    margin: 0 auto;
+}
+
+.mainCard {
+    border-radius: 20px;
+    overflow: hidden; /* Ensures background gradient doesn't bleed out of rounded corners */
+}
+
+.infoSide {
+    background: linear-gradient(135deg, #1a3c34 0%, #2d5a4d 100%);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.detailList {
+    margin-top: 20px;
+}
+
+.detailItem {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+}
+
+.icon {
+    color: #ffb400;
+    flex-shrink: 0;
+}
+
+.label {
+    color: #ffb400;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.text {
+    color: #fff;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.formContent {
+    padding: 40px;
+}
+
+.input {
+    border: 1px solid #eee !important;
+    padding: 10px !important;
+    border-radius: 8px !important;
+    font-size: 0.9rem !important;
+}
+
+.input:focus {
+    border-color: #1a3c34 !important;
+    box-shadow: none !important;
+}
+
+.submitBtn {
+    background-color: #1a3c34 !important;
+    border: none !important;
+    padding: 12px 25px !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    width: 100%;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.submitBtn:hover {
+    background-color: #2d5a4d !important;
+    transform: translateY(-2px);
+}
+
+.mapFrame {
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 30px;
+    opacity: 0.9;
+    transition: 0.3s;
+    height: 250px;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* Tablets and small desktops */
+@media (max-width: 991px) {
+    .sectionHeading {
+        font-size: 1.8rem;
+    }
+    
+    .infoSide, .formContent {
+        padding: 30px;
+    }
+
+    .mainCard {
+        border-radius: 15px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 576px) {
+    .homeContactWrapper {
+        padding: 40px 0;
+    }
+
+    .sectionHeading {
+        font-size: 1.5rem;
+    }
+
+    .infoSide {
+        padding: 25px 20px;
+    }
+
+    .formContent {
+        padding: 25px 20px;
+    }
+
+    .detailItem {
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .text {
+        font-size: 0.85rem;
+    }
+
+    .submitBtn {
+        font-size: 0.9rem;
+    }
+}

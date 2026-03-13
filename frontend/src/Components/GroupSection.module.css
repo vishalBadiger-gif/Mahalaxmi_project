@@ -1,0 +1,178 @@
+/* Define Variables for responsiveness */
+.marqueeSection {
+  --item-width: 350px; /* Default desktop width */
+  --item-count: 5;     /* Number of unique logos */
+  --total-width: calc(var(--item-width) * var(--item-count) * 2);
+  --scroll-distance: calc(var(--item-width) * var(--item-count) * -1);
+  
+  padding: 80px 0;
+  background-color: #ffffff;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.mainHeading {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #333;
+  margin-bottom: 0;
+}
+
+.mainHeading strong {
+  color: #198754;
+}
+
+.centerLine {
+  width: 60px;
+  height: 4px;
+  background: #198754;
+  margin: 15px auto;
+  border-radius: 10px;
+}
+
+.marqueeWrapper {
+  width: 100%;
+  overflow: hidden;
+  background: #fdfdfd;
+  padding: 40px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+}
+
+/* Gradient Fade on edges for a premium look */
+.marqueeWrapper::before,
+.marqueeWrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marqueeWrapper::before {
+  left: 0;
+  background: linear-gradient(to right, white, transparent);
+}
+
+.marqueeWrapper::after {
+  right: 0;
+  background: linear-gradient(to left, white, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: var(--total-width);
+  animation: scroll 25s linear infinite;
+}
+
+.marqueeWrapper:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.logoBox {
+  width: var(--item-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 40px;
+  transition: all 0.3s ease;
+}
+
+.imgWrapper {
+  height: 180px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoBox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+  /* Removed Grayscale and Opacity */
+}
+
+.logoBox:hover img {
+  transform: scale(1.1);
+}
+
+.imgLabel {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #198754;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease-in-out;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.logoBox:hover .imgLabel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+
+/* Laptops/Smaller Desktops */
+@media (max-width: 1200px) {
+  .marqueeSection {
+    --item-width: 300px;
+  }
+  .imgWrapper { height: 160px; }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .marqueeSection {
+    --item-width: 250px;
+    padding: 60px 0;
+  }
+  .imgWrapper { height: 140px; }
+  .marqueeWrapper::before,
+  .marqueeWrapper::after { width: 100px; }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+  .marqueeSection {
+    --item-width: 200px;
+  }
+  .imgWrapper { height: 100px; }
+  .imgLabel { 
+    opacity: 1; /* Always show labels on touch devices */
+    transform: translateY(0);
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+  .marqueeWrapper { padding: 30px 0; }
+  .marqueeWrapper::before,
+  .marqueeWrapper::after { width: 50px; }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .marqueeSection {
+    --item-width: 160px;
+  }
+  .imgWrapper { height: 80px; }
+}
+
+/* INFINITE SCROLL KEYFRAMES */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(var(--scroll-distance)); }
+}

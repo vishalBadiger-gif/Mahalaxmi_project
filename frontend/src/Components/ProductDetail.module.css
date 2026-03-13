@@ -1,0 +1,199 @@
+.detailWrapper {
+    background-color: #ffffff;
+    min-height: 85vh;
+}
+
+.loader {
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.backBtn {
+    color: #555;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    transition: 0.2s;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.backBtn:hover { color: #28a745; }
+
+/* Desktop Gallery Layout */
+.galleryContainer {
+    display: flex;
+    gap: 15px;
+    flex-direction: row; /* Default: thumbnails on left */
+}
+
+.thumbCol {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 550px;
+    overflow-y: auto; /* Scrollable if more than 5 imgs */
+}
+
+.thumbItem {
+    width: 70px;
+    height: 70px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    background: #fff;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.thumbItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.activeThumb {
+    border-color: #28a745 !important;
+    transform: scale(1.05);
+}
+
+.mainImgHolder {
+    flex: 1;
+    aspect-ratio: 1/1;
+    max-height: 550px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.mainImg {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+/* Typography */
+.prodName {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.accentLine {
+    width: 50px;
+    height: 4px;
+    background: #28a745;
+    margin-bottom: 25px;
+}
+
+.specBox {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.sectionTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.specLine {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-break: break-word; /* Prevents overflow on mobile */
+}
+
+.specLabel {
+    font-weight: 800;
+    color: #000;
+}
+
+.specValue {
+    color: #444;
+    padding-left: 4px;
+}
+
+.whatsappBtn {
+    background-color: #25D366 !important;
+    border: none !important;
+    padding: 14px !important;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+
+/* Tablet and Smaller Desktop (under 992px) */
+@media (max-width: 991px) {
+    .galleryContainer {
+        flex-direction: column-reverse; /* Thumbs move below main image */
+    }
+    
+    .thumbCol {
+        flex-direction: row;
+        max-height: none;
+        overflow-x: auto; /* Horizontal scroll for thumbs */
+        padding: 5px 0;
+    }
+
+    .thumbItem {
+        width: 80px;
+        height: 80px;
+    }
+
+    .prodName {
+        font-size: 1.8rem;
+        margin-top: 20px;
+    }
+}
+
+/* Large Mobile (under 768px) */
+@media (max-width: 767px) {
+    .mainImgHolder {
+        max-height: 400px;
+    }
+
+    .specBox {
+        padding: 12px;
+    }
+}
+
+/* Small Mobile (under 480px) */
+@media (max-width: 479px) {
+    .mainImgHolder {
+        max-height: 300px;
+    }
+
+    .thumbItem {
+        width: 60px;
+        height: 60px;
+    }
+
+    .prodName {
+        font-size: 1.5rem;
+    }
+
+    .specLine {
+        font-size: 0.85rem;
+    }
+}

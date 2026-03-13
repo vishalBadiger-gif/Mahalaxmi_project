@@ -1,0 +1,177 @@
+.contactWrapper {
+    background-color: #f0f4f3;
+    min-height: 100vh;
+    padding-bottom: 60px; /* Adjusted for mobile */
+}
+
+.headerSection {
+    position: relative;
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+              url('../assets/Mahalaxmi\ Images/header1.png');
+    background-size: cover;
+    background-position: center;
+    padding: clamp(80px, 15vw, 140px) 0 clamp(120px, 20vw, 180px);
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.headerContent {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px;
+}
+
+.mainTitle {
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+}
+
+.headerDescription {
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 700px;
+    margin: 1rem auto 0;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+.highlight {
+    color: #ffc107;
+}
+
+.contentContainer {
+    margin-top: -80px; /* Slightly less aggressive negative margin */
+    position: relative;
+    z-index: 3;
+    padding-bottom: 50px;
+}
+
+/* Info Side Styling */
+.infoSide {
+    background: #1a3c34;
+    color: white;
+}
+
+.infoPadding {
+    padding: clamp(30px, 5vw, 60px) clamp(20px, 4vw, 45px);
+}
+
+.contactDetails {
+    margin-top: 30px;
+}
+
+.detailItem {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.iconCircle {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffc107;
+    flex-shrink: 0;
+}
+
+.detailItem h6 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.detailItem p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #adb5bd;
+    word-break: break-word; /* Prevents overflow of long emails/addresses */
+}
+
+.mapFrame {
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 30px;
+    opacity: 0.9;
+    transition: 0.3s;
+    height: 250px;
+}
+
+/* Form Styling */
+.formPadding {
+    padding: clamp(30px, 5vw, 60px) clamp(20px, 4vw, 50px);
+}
+
+.customInput {
+    border: 1px solid #e9ecef !important;
+    padding: 12px 15px !important;
+    border-radius: 8px !important;
+    background-color: #f8f9fa !important;
+    transition: 0.3s !important;
+}
+
+.customInput:focus {
+    background-color: #fff !important;
+    border-color: #1a3c34 !important;
+    box-shadow: 0 0 0 0.2rem rgba(26, 60, 52, 0.1) !important;
+}
+
+.submitBtn {
+    background-color: #1a3c34 !important;
+    border: none !important;
+    padding: clamp(12px, 2vw, 15px) clamp(20px, 3vw, 30px) !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    border-radius: 8px !important;
+    transition: 0.3s !important;
+    width: 100%; /* Full width on mobile */
+}
+
+@media (min-width: 768px) {
+    .submitBtn {
+        width: auto; /* Reverts to original width on desktop */
+    }
+}
+
+.submitBtn:hover {
+    background-color: #28a745 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .contentContainer {
+        margin-top: -60px;
+        padding: 0 15px;
+    }
+    
+    .infoSide {
+        border-radius: 0; /* Let bootstrap handle the outer container's overflow hidden */
+    }
+
+    /* Force the map to be responsive */
+    .mapFrame {
+        height: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .headerSection {
+        padding-top: 100px;
+    }
+    
+    .detailItem {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        align-items: center;
+    }
+}

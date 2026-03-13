@@ -1,0 +1,172 @@
+.heroSection {
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    overflow: hidden;
+}
+
+.imageWrapper {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.heroImg {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    filter: brightness(0.6) contrast(1.1);
+    animation: imageZoom 10s infinite alternate;
+}
+
+@keyframes imageZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.darkGradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Stronger gradient at the bottom for mobile readability */
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+}
+
+.contentOverlay {
+    position: absolute;
+    bottom: 12%; 
+    left: 6%;
+    right: 6%;
+    z-index: 10;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* --- ANIMATIONS --- */
+.textBadge, .title, .divider, .subtitle {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideInRight 0.8s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* THE BADGE - Forces single line and scales down */
+.textBadge { 
+    animation-delay: 0.2s; 
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #ffc107; 
+    margin-bottom: 15px;
+    font-weight: 700;
+    display: inline-block;
+    border-bottom: 3px solid #ffc107;
+    padding-bottom: 5px;
+    white-space: nowrap; 
+}
+
+.title { 
+    animation-delay: 0.4s; 
+    font-size: 1.9rem; 
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 10px;
+    max-width: 900px;
+}
+
+.divider { 
+    animation-delay: 0.5s; 
+    width: 80px;
+    height: 4px;
+    background-color: #ffc107;
+    margin: 20px 0;
+}
+
+/* Update your Hero.module.css */
+.subtitle { 
+    animation-delay: 0.6s; 
+    font-size: 1rem;
+    
+    /* 1. Force a lighter weight */
+    font-weight: 100 !important; 
+    
+    /* 2. Improve rendering on dark backgrounds */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* 3. Reduce character density */
+    letter-spacing: 0.5px;
+    
+    color: #ffffff;
+    max-width: 500px;
+    margin-bottom: 40px;
+    line-height: 1.5;
+    opacity: 0.9; /* Slight transparency also makes it look "thinner" */
+}
+
+.mainCarousel :global(.carousel-item) {
+    transition: opacity 1.2s ease-in-out;
+}
+
+/* --- ENHANCED RESPONSIVENESS --- */
+
+/* Laptops */
+@media (max-width: 1200px) {
+    .textBadge { font-size: 1.8rem; letter-spacing: 3px; }
+    .title { font-size: 1.9rem; }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .textBadge { font-size: 1.5rem; letter-spacing: 2px; }
+    .title { font-size: 1.5rem; }
+    .subtitle { font-size: 0.8rem; }
+}
+
+/* Large Mobile / Landscape */
+@media (max-width: 768px) {
+    .textBadge { font-size: 1.1rem; letter-spacing: 1.5px; border-bottom-width: 2px; }
+    .title { font-size: 1.2rem; }
+    .subtitle { font-size: 0.8rem; margin-bottom: 20px; }
+    .contentOverlay { bottom: 10%; }
+}
+
+/* Small Mobile (Standard Phones) */
+@media (max-width: 480px) {
+    .textBadge { 
+        font-size: 0.85rem; /* Shrunk to fit narrow screens */
+        letter-spacing: 1px; 
+        margin-bottom: 8px;
+    }
+    .title { 
+        font-size: 1.4rem; 
+        margin-top: 5px;
+    }
+    .subtitle { 
+        font-size: 0.9rem; 
+        max-width: 80%;
+    }
+    .divider { 
+        margin: 12px 0; 
+        width: 50px; 
+        height: 3px;
+    }
+}
+
+/* Extra Small Phones (iPhone SE etc) */
+@media (max-width: 360px) {
+    .textBadge { font-size: 0.75rem; letter-spacing: 0.5px; }
+    .title { font-size: 1.2rem; }
+}

@@ -1,0 +1,152 @@
+.featuresSection {
+  width: 100%;
+  padding: 80px 0;
+  background: linear-gradient(to right, #f7faf7, #eef7ee);
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* ---------- CONTENT ---------- */
+
+.content {
+  flex: 1;
+  animation: slideLeft 1.2s ease;
+}
+
+.mainTitle {
+  font-size: clamp(30px, 5vw, 42px); /* Responsive font size */
+  color: #2e7d32;
+  margin-bottom: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mainTitle strong {
+  color: #4caf50;
+}
+
+.description {
+  font-size: 18px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.featureList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureList li {
+  font-size: 17px;
+  color: #333;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.check {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.featureList li:hover {
+  transform: translateX(8px);
+  color: #2e7d32;
+}
+
+/* ---------- IMAGE ---------- */
+
+.imageWrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: zoomIn 1.5s ease;
+}
+
+.mainImg {
+  width: 520px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.6s ease;
+}
+
+/* .imageWrapper:hover .mainImg {
+  transform: scale(1.08) rotate(2deg);
+} */
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- RESPONSIVE REFRESH ---------- */
+
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column-reverse; /* Image moves to top for mobile flow */
+    text-align: center;
+    gap: 40px;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 500px;
+  }
+
+  .listWrapper {
+    display: inline-block; /* Helps center the list while keeping text left-aligned */
+    text-align: left;
+  }
+
+  .mainImg {
+    width: 80%;
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featuresSection {
+    padding: 50px 0;
+  }
+
+  .mainTitle {
+    font-size: 26px;
+  }
+
+  .featureList li {
+    font-size: 15px;
+  }
+
+  .mainImg {
+    max-width: 280px;
+  }
+}

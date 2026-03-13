@@ -1,0 +1,66 @@
+.pageWrapper { background-color: #f8f9fa; min-height: 100vh; }
+
+/* UI Styles */
+.headerBg {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/Mahalaxmi\ Images/header1.png');
+  background-size: cover; height: 350px; display: flex; align-items: center; justify-content: center;
+}
+.heroTitle { color: #fff; font-weight: 800; }
+.heroSubtitle { color: #fff; opacity: 0.9; }
+.contentContainer { margin-top: -60px; padding-bottom: 60px; }
+.trackingCard { border: none; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.customInputGroup { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: #fff; }
+.searchBtn { background-color: #2e7d32 !important; border: none !important; }
+
+/* Receipt Container - HIDDEN ON SCREEN */
+.printOnlyContainer {
+  display: none;
+}
+
+/* Receipt Styling */
+.receiptPaper {
+  background: #fff; padding: 40px; border: 1px solid #eee;
+}
+.receiptHeader { display: flex; justify-content: space-between; align-items: center; }
+.companyName { color: #1b5e20; font-weight: 800; margin: 0; }
+.receiptLogo { height: 70px; width: auto; }
+.greenDivider { height: 4px; background: #2e7d32; margin: 20px 0; }
+.printTable th { background-color: #f8f9fa !important; color: #333; }
+.receiptFooter { margin-top: 50px; text-align: center; border-top: 1px solid #eee; padding-top: 20px; }
+.declaration { font-size: 0.8rem; color: #666; font-style: italic; }
+.footerBranding { font-size: 0.75rem; color: #aaa; text-transform: uppercase; margin-top: 10px; }
+
+/* ================= PRINT ENGINE ================= */
+@media print {
+  /* Hide everything with the no-print class */
+  :global(.no-print) {
+    display: none !important;
+  }
+
+  /* Show the receipt container */
+  .printOnlyContainer {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+
+  /* Force borders and colors to show in PDF/Print */
+  .receiptPaper { border: none !important; }
+  .printTable { width: 100% !important; border-collapse: collapse !important; }
+  .printTable th, .printTable td { 
+    border: 1px solid #000 !important; 
+    padding: 10px !important;
+  }
+  .greenDivider { 
+    background-color: #2e7d32 !important; 
+    -webkit-print-color-adjust: exact; 
+    print-color-adjust: exact;
+  }
+}

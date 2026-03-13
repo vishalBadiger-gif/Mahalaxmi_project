@@ -1,0 +1,249 @@
+.aboutWrapper {
+    padding: 100px 0;
+    background-color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* --- ANIMATIONS --- */
+.revealHide {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+}
+
+.revealShow {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: 
+        opacity 0.8s ease-out var(--d, 0s),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.badge {
+    color: #6d8c54;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.mainTitle {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1.1;
+}
+
+.mainTitle span {
+    color: #6d8c54;
+}
+
+.line {
+    width: 50px;
+    height: 4px;
+    background-color: #d4e157;
+    margin: 15px auto 25px;
+    border-radius: 10px;
+}
+
+.fullPassage p {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    padding: 0 15px;
+}
+
+/* --- BENTO GRID --- */
+.bentoGrid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.tallCard, .smallCard {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden; 
+    background: #f8f9fa; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee;
+}
+
+.tallCard { height: 550px; }
+.smallCard { height: 260px; }
+
+.zoomImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    padding: 15px;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ZOOM EFFECT STAYING WITHIN CARD */
+.tallCard:hover .zoomImg, 
+.smallCard:hover .zoomImg {
+    transform: scale(1.08);
+}
+
+/* --- OVERLAY FOR BOTH CARDS --- */
+.revealOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+/* Triggers overlay on both cards now */
+.tallCard:hover .revealOverlay,
+.smallCard:hover .revealOverlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overlayContent {
+    color: white;
+    transform: translateY(15px);
+    transition: transform 0.4s ease;
+}
+
+.tallCard:hover .overlayContent,
+.smallCard:hover .overlayContent {
+    transform: translateY(0);
+}
+
+.aboutBtn {
+    background: #d4e157;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+}
+
+.aboutBtn:hover {
+    background: #ffffff;
+    color: #1a1a1a;
+    transform: scale(1.05);
+}
+
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.highlightBox {
+    background-color: #f7ff94;
+    padding: 40px;
+    border-radius: 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.iconCircle {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.highlightBox h3 {
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.highlightBox p {
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --- BOTTOM PILLS --- */
+.bottomFeatures {
+    display: flex;
+    gap: 20px;
+}
+
+.featurePill {
+    flex: 1;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.featurePill:hover {
+    border-color: #d4e157;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.pillIcon {
+    background: #f9fbf7;
+    color: #6d8c54;
+    min-width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pillText strong { font-size: 1rem; color: #1a1a1a; }
+.pillText p { font-size: 0.85rem; color: #777; margin: 0; }
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 991px) {
+    .bentoGrid { grid-template-columns: 1fr; }
+    .tallCard { height: 400px; order: 2; }
+    .rightColumn { order: 3; }
+    .bottomFeatures { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 576px) {
+    .mainTitle { font-size: 1.8rem; }
+    .tallCard { height: 350px; }
+    .smallCard { height: 220px; }
+    .bottomFeatures { grid-template-columns: 1fr; }
+}

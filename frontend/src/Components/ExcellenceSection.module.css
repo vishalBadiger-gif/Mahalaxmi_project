@@ -1,0 +1,212 @@
+.excellenceWrapper {
+    padding: 100px 0;
+    /* Soft herbal background to prevent "too white" look */
+    background-color: #f7f9f5; 
+    font-family: 'Inter', sans-serif;
+}
+
+.mainVideoCard {
+    width: 100%;
+    height: 580px;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.bgVideo { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+.videoOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+.contentCol { padding-left: 60px; }
+
+.badgeWrapper {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.badge { 
+    color: #4b6338; 
+    font-weight: 700; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    text-transform: uppercase; 
+    font-size: 14px; 
+}
+
+.line { 
+    width: 70px; 
+    height: 4px; 
+    background-color: #d4e157; 
+    margin-top: 10px; 
+    border-radius: 10px; 
+}
+
+.title { 
+    font-size: clamp(2.5rem, 5vw, 3.8rem); 
+    font-weight: 800; 
+    color: #1a1a1a; 
+    line-height: 1.1; 
+    margin-bottom: 45px; 
+}
+
+.title strong { 
+    color: #4b6338; 
+    display: block; 
+}
+
+.statsContainer { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px; 
+    margin-bottom: 50px; 
+}
+
+.statBox { display: flex; gap: 15px; }
+
+.iconCircle { 
+    color: #6d8c54; 
+    padding-top: 5px; 
+}
+
+.statText h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.statText p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* PRODUCT CARD & OVERLAY */
+.productCard {
+    background: #ffffff;
+    border: 1px solid #e2e8da;
+    border-radius: 30px;
+    padding: 12px;
+    transition: all 0.4s ease;
+    height: 340px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+}
+
+.imgContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #f0f3ed;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.productImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* OVERLAY STYLING - UPDATED TO REMOVE HARSH WHITE */
+
+.cardOverlay {
+    position: absolute;
+    inset: 0;
+    /* Transparent Black Background */
+    background: rgba(249, 245, 245, 0.493); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    padding: 20px;
+    z-index: 2;
+}
+
+.overlayContent {
+    color: #ffffff;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+}
+
+.overlayContent h4 { 
+    font-size: 1.3rem; 
+    font-weight: 700; 
+    margin-top: 15px; 
+    color: #ffffff;
+}
+
+.overlayContent span { 
+    font-size: 0.85rem; 
+    opacity: 0.9; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    color: #d4e157; /* Yellow highlight for category */
+}
+
+.zoomIcon { 
+    color: #d4e157; 
+    margin-bottom: 5px; 
+}
+
+/* HOVER TRIGGERS */
+.productCard:hover .cardOverlay { opacity: 1; }
+.productCard:hover .overlayContent { transform: translateY(0); }
+.productCard:hover .productImg { transform: scale(1.15); }
+
+.hoverBorder {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 6px;
+    background: #d4e157;
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.productCard:hover .hoverBorder { width: 100%; }
+
+.mySwiper { padding-bottom: 60px !important; }
+
+/* Swiper Bullet Customization */
+.mySwiper :global(.swiper-pagination-bullet-active) {
+    background: #4b6338 !important;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 991px) {
+    .contentCol { padding-left: 15px; margin-top: 30px; }
+    .mainVideoCard { height: 400px; }
+    .statsContainer { grid-template-columns: 1fr; gap: 25px; }
+    .productCard { height: 300px; }
+}
+
+@media (max-width: 576px) {
+    .excellenceWrapper { padding: 60px 0; }
+    .title { font-size: 2.2rem; }
+    .mainVideoCard { height: 300px; border-radius: 25px; }
+}

@@ -1,0 +1,121 @@
+.pageWrapper {
+    background-color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Updated Header: Removed solid bg color, added image */
+.pageHeader {
+   background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+              url('../assets/Mahalaxmi\ Images/header1.png') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    text-align: center;
+}
+
+/* Dark overlay to ensure text visibility */
+.headerOverlay {
+    background: rgba(0, 0, 0, 0.5); 
+    padding: 100px 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mainTitle {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: white;
+}
+
+.mainTitle span {
+    color: #ffb400; /* Innovation Orange from your screenshot */
+}
+
+.headerSubtitle {
+    color: #f8f9fa;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.titleLine {
+    width: 60px;
+    height: 4px;
+    background: #ffb400;
+    margin: 15px auto;
+}
+
+.productCard {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.productCard:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.imgContainer {
+    width: 100%;
+    height: 260px;
+    cursor: pointer;
+    background: #fdfdfd;
+}
+
+.cardImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Keeps machine details clear */
+    padding: 20px;
+}
+
+.cardBody {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.cardTitle {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #122612;
+    margin-bottom: 10px;
+}
+
+.cardDesc {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    height: 55px; /* Consistent card height */
+    overflow: hidden;
+}
+
+.viewMoreBtn {
+    margin-top: auto;
+    background-color: #6d8c54 !important; /* Brand Green */
+    border: none !important;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 6px;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.viewMoreBtn:hover {
+    background-color: #5a7545 !important;
+}
+
+.loader {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}

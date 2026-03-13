@@ -1,0 +1,82 @@
+/* Navbar.module.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+.customNavbar {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  padding: 0.6rem 1rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.logo {
+  font-weight: 700;
+  color: #333 !important;
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+}
+
+.mainLogo {
+  height: 80px;       /* Increase this number to make the logo bigger */
+  width: auto;         /* Maintains aspect ratio */
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.mainLogo:hover {
+  transform: scale(1.05); /* Subtle zoom when hovering the logo */
+}
+
+.navLink {
+  color: #444 !important; /* Professional dark grey */
+  font-weight: 300;
+  margin: 0 7px;
+  font-size: 1rem;
+  position: relative;
+  transition: color 0.3s ease;
+  width: fit-content; /* FIX: Prevents the hover line from stretching full-width */
+}
+
+.navLink:hover {
+  color: #007bff !important;
+}
+
+
+/* The animated blue underline */
+.navLink::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #007bff;
+  transition: width 0.3s ease;
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+}
+
+.navLink:hover::after {
+  width: 100%; /* Now stays restricted to the text width */
+}
+
+.toggleIcon {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 991px) {
+  .navContainer {
+    padding: 20px 0;
+  }
+  
+  .navLink {
+    margin: 10px 0; /* Vertical spacing for mobile fingers */
+    font-size: 1rem;
+    padding-left: 0 !important;
+  }
+
+  .mainLogo {
+    height: 45px; /* Smaller size for mobile devices */
+  }
+}

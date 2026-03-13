@@ -1,0 +1,132 @@
+.aboutPageWrapper {
+  background-color: #ffffff;
+  padding-bottom: 100px;
+}
+
+.pageHeader {
+  background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+              url('../assets/Mahalaxmi\ Images/header1.png');
+  background-size: cover;
+  background-position: center;
+  padding: 140px 0;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 60px;
+}
+
+.subLabel {
+  color: #ffb400;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.mainTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-top: 15px;
+}
+
+.mainTitle span { color: #ffb400; }
+
+.headerLine {
+  width: 80px;
+  height: 4px;
+  background: #ffb400;
+  margin: 20px auto;
+}
+
+/* Owner Image Card */
+.imgCard {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  border: 2px solid #ffb400;
+}
+
+.imgCard img {
+  width: 100%;
+  height: 750px; 
+  object-fit: cover;
+}
+
+.ownerInfo {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  padding: 40px 20px 20px;
+  color: #fff;
+}
+
+.orangeText {
+  color: #ffb400 !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Timeline/Journey */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.timeItem {
+  padding: 12px 18px;
+  background: #f9f9f9;
+  border-left: 5px solid #198754;
+  border-radius: 0 8px 8px 0;
+}
+
+/* PILLAR CARDS STYLING */
+.featureCard {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 15px;
+  height: 100%; /* Ensures all 4 cards are the same height */
+  border: 1px solid #eee;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  border-color: #ffb400;
+}
+
+.cardIconHeader {
+  color: #198754;
+  margin-bottom: 15px;
+}
+
+.featureCard h4 {
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  border-bottom: 3px solid #ffb400;
+  display: inline-block;
+  padding-bottom: 5px;
+  color: #122612;
+}
+
+.featureCard p {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .mainTitle { font-size: 2.8rem; }
+}
+
+@media (max-width: 991px) {
+  .imgCard img { height: 500px; }
+  .featureCard { height: auto; } /* Stack naturally on mobile */
+}

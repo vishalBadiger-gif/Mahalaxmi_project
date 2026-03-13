@@ -1,0 +1,166 @@
+.footerWrapper {
+    padding: clamp(50px, 8vw, 80px) 0 30px;
+    color: #ffffff;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.mainLogo {
+    height: 80px;
+    width: auto;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.brandDesc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #e0e0e0;
+}
+
+.socialGroup {
+    display: flex;
+    gap: 15px;
+}
+
+.socialIcon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: #ffffff; /* Social icon default color */
+    text-decoration: none;
+}
+
+.socialIcon:hover {
+    background-color: #ffb400;
+    border-color: #ffb400;
+    color: #122612;
+    transform: translateY(-3px);
+}
+
+.footerTitle {
+    color: #ffb400;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: 700;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footerTitle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background: #ffb400;
+}
+
+.linksList {
+    list-style: none;
+    padding: 0;
+}
+
+.linksList li {
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+/* Styling for the Link tags */
+.linksList li a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1rem;
+    display: block;
+    transition: 0.3s;
+}
+
+.linksList li:hover a {
+    color: #ffb400;
+    transform: translateX(5px);
+}
+
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contactItem {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.contactItem a {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contactItem a:hover {
+    color: #ffb400;
+}
+
+.contactIcon {
+    color: #ffb400;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.contactItem p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.contactItem strong {
+    display: block;
+    color: #ffb400;
+    font-size: 1rem;
+}
+
+.bottomBar {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 50px;
+    padding-top: 25px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.devLink {
+    color: #ffb400;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+    .responsiveCenter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .responsiveCenterText { text-align: center; }
+    .footerTitle::after { left: 50%; transform: translateX(-50%); }
+}
+
+@media (max-width: 767px) {
+    .contactItem {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}

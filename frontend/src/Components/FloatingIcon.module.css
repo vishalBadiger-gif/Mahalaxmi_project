@@ -1,0 +1,86 @@
+.floatingContainer {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 2000; /* High z-index to stay above headers/footers */
+}
+
+.icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.icon:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.whatsapp {
+    background-color: #25D366;
+}
+
+.phone {
+    background-color: #1a3c34; /* Dark green matching your Mahalaxmi theme */
+}
+
+/* Tooltip Styling */
+.tooltip {
+    position: absolute;
+    right: 75px;
+    background: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.icon:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    right: 70px;
+}
+
+/* Add a subtle pulse animation to the WhatsApp icon */
+.whatsapp {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .floatingContainer {
+        bottom: 20px;
+        right: 20px;
+        gap: 12px;
+    }
+    .icon {
+        width: 52px;
+        height: 52px;
+    }
+    .tooltip {
+        display: none; /* Hide tooltips on mobile to keep it clean */
+    }
+}

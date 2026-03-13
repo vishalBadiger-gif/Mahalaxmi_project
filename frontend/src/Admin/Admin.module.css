@@ -1,0 +1,68 @@
+.adminWrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: #0f172a;
+  color: white;
+  position: fixed;
+  height: 100vh;
+  padding-top: 20px;
+}
+
+.brandArea {
+  padding: 0 25px 20px;
+  border-bottom: 1px solid #334155;
+  margin-bottom: 20px;
+}
+
+.brandText {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #3b82f6;
+}
+
+.adminLink {
+  color: #94a3b8 !important;
+  padding: 15px 25px !important;
+  transition: 0.3s;
+}
+
+.adminLink:hover {
+  background-color: #1e293b;
+  color: white !important;
+}
+
+.activeLink {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 260px;
+}
+
+.topBar {
+  background: white;
+  padding: 20px 40px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.contentPadding {
+  padding: 40px;
+}
+
+@media (max-width: 991px) {
+  .mainContent {
+    margin-left: 0;
+    padding-top: 70px;
+  }
+  .contentPadding {
+    padding: 20px;
+  }
+}

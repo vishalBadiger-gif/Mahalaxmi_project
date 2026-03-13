@@ -1,0 +1,38 @@
+.loginWrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: #f4f7f6; /* Light grey for a clean look */
+}
+
+.loginCard {
+    width: 450px;
+    padding: 40px;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+.logoCircle {
+    width: 80px;
+    height: 80px;
+    background: #198754; /* Mahalaxmi Green */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.loginHeader h2 {
+    font-weight: 800;
+    text-align: center;
+    color: #333;
+}
+
+.loginHeader p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
